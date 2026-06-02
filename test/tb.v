@@ -4,6 +4,7 @@ module tb;
 
 reg clk;
 reg rst_n;
+reg ena;
 
 reg [7:0] ui_in;
 reg [7:0] uio_in;
@@ -18,7 +19,7 @@ tt_um_dinesh_risc_cpu dut (
     .uio_in(uio_in),
     .uio_out(uio_out),
     .uio_oe(uio_oe),
-    .ena(1'b1),
+    .ena(ena),
     .clk(clk),
     .rst_n(rst_n)
 );
@@ -26,26 +27,15 @@ tt_um_dinesh_risc_cpu dut (
 always #5 clk = ~clk;
 
 initial begin
-
-    $dumpfile("cpu.vcd");
-    $dumpvars(0,tb);
-
     clk = 0;
     rst_n = 0;
+    ena = 1;
 
-    ui_in = 0;
-    uio_in = 0;
+    ui_in = 8'h00;
+    uio_in = 8'h00;
 
     #20;
     rst_n = 1;
-
-    #100;
-
-    $display("Result = %d", uo_out);
-
-    #50;
-    $finish;
-
 end
 
 endmodule
